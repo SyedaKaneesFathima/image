@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Extracted Color Palette</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        .color-box {
+            display: inline-block;
+            width: 120px;
+            height: 120px;
+            margin: 10px;
+            border-radius: 5px;
+            text-align: center;
+            line-height: 120px;
+            font-weight: bold;
+            border: 2px solid black;
+            color: white;
+            text-shadow: 1px 1px 2px black;
+        }
+    </style>
+</head>
+<body>
+    <h2>Extracted Color Palette</h2>
+    <img src="{{ image_path }}" alt="Uploaded Image" width="250"><br><br>
+    
+    <div>
+        {% for hex, name in colors %}
+            <div class="color-box" style="background-color: {{ hex }};">
+                {{ name }}<br>{{ hex }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <br>
+    <a href="{{ url_for('upload') }}">Upload Another Image</a>
+</body>
+</html>
